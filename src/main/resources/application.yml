@@ -23,3 +23,10 @@ spring:
         dimensions: 768
         initialize-schema: true
         index-type: hnsw
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
