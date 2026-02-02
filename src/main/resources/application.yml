@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: customer-support-assistant
+  datasource:
+    url: jdbc:postgresql://localhost:5432/customer_support_db
+    username: testuser
+    password: testuser
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      init:
+        pull-model-strategy: when_missing
+        chat:
+          include: true
+      embedding:
+        model: llama2-7b-embedding
+    vectorstore:
+      pgvector:
+        dimensions: 4096
+        initialize-schema: true
+        index-type: hnsw
