@@ -81,7 +81,7 @@ public class DocumentService {
     final var content = new String(inputStream.readAllBytes(), StandardCharsets.UTF_8);
     final var contentHash = calculateHash(content);
     if (existsByContentHash(contentHash)) {
-      throw new DocumentAlreadyExistsException("Document already exists");
+      throw new DocumentAlreadyExistsException("Document with the same content already exists");
     }
 
     final Map<String, Object> metadata = Map.of(
