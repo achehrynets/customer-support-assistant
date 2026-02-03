@@ -44,6 +44,7 @@ public class CustomerSupportService {
         .call()
         .content();
 
+    logger.info("Response for query '{}' generated successfully", request.query());
     logger.trace("Generated response: {}", response);
 
     return new CustomerSupportResponseDto(response);

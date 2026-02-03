@@ -27,7 +27,7 @@ public class DocumentLoader implements ApplicationRunner {
 
   @Override
   public void run(ApplicationArguments args) {
-    logger.info("Starting data loading...");
+    logger.info("Starting data loading");
 
     try {
       final var txtResources = resourceResolver.getResources("classpath:data/**/*.txt");
@@ -40,7 +40,7 @@ public class DocumentLoader implements ApplicationRunner {
         loadDocument(resource);
       }
 
-      logger.info("Data loading completed. Loaded {} files",
+      logger.info("Data loading completed. Attempted to load {} files",
           txtResources.length + mdResources.length);
     } catch (IOException e) {
       logger.error("Failed to load documents from classpath", e);
