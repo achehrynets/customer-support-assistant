@@ -5,8 +5,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import std.acheh.demo.customer.support.assistant.dto.CustomerSupportRequest;
-import std.acheh.demo.customer.support.assistant.dto.CustomerSupportResponse;
+import std.acheh.demo.customer.support.assistant.dto.CustomerSupportRequestDto;
+import std.acheh.demo.customer.support.assistant.dto.CustomerSupportResponseDto;
 import std.acheh.demo.customer.support.assistant.service.CustomerSupportService;
 
 @RestController
@@ -20,7 +20,7 @@ public class CustomerSupportController {
   }
 
   @PostMapping
-  public ResponseEntity<CustomerSupportResponse> assist(@RequestBody CustomerSupportRequest request) {
+  public ResponseEntity<CustomerSupportResponseDto> assist(@RequestBody CustomerSupportRequestDto request) {
     return ResponseEntity.ok(customerSupportService.search(request));
   }
 

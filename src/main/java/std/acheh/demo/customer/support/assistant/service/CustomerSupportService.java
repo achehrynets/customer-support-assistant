@@ -6,8 +6,8 @@ import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.vectorstore.SearchRequest;
 import org.springframework.ai.vectorstore.VectorStore;
 import org.springframework.stereotype.Service;
-import std.acheh.demo.customer.support.assistant.dto.CustomerSupportRequest;
-import std.acheh.demo.customer.support.assistant.dto.CustomerSupportResponse;
+import std.acheh.demo.customer.support.assistant.dto.CustomerSupportRequestDto;
+import std.acheh.demo.customer.support.assistant.dto.CustomerSupportResponseDto;
 
 import java.util.stream.Collectors;
 
@@ -24,7 +24,7 @@ public class CustomerSupportService {
     this.chatClient = chatClientBuilder.build();
   }
 
-  public CustomerSupportResponse search(CustomerSupportRequest request) {
+  public CustomerSupportResponseDto search(CustomerSupportRequestDto request) {
     logger.info("Received customer support request: {}", request.query());
     final var vectorStoreRequest = SearchRequest.builder()
         .query(request.query())
@@ -36,7 +36,7 @@ public class CustomerSupportService {
         .map(doc -> "- " + doc.getText() + "\n")
         .collect(Collectors.joining("", "You are a customer support assistant. Use the following documents to answer the query:\n", "Query: " + request.query() + "\nAnswer:"));
 
-    logger.info("Constructed context for chat client: {}", context);
+    logger.trace("Constructed context for chat client: {}", context);
 
     final var response = chatClient.prompt()
         .system(context)
@@ -44,9 +44,9 @@ public class CustomerSupportService {
         .call()
         .content();
 
-    logger.info("Generated response: {}", response);
+    logger.trace("Generated response: {}", response);
 
-    return new CustomerSupportResponse(response);
+    return new CustomerSupportResponseDto(response);
   }
 
 }

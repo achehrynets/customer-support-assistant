@@ -5,6 +5,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.multipart.MaxUploadSizeExceededException;
+import std.acheh.demo.customer.support.assistant.exception.DocumentAlreadyExistsException;
 
 import java.time.Instant;
 import java.util.HashMap;
@@ -27,6 +28,15 @@ public class GlobalExceptionHandler {
     return buildErrorResponse(
         HttpStatus.BAD_REQUEST,
         "Invalid request",
+        ex.getMessage()
+    );
+  }
+
+  @ExceptionHandler(DocumentAlreadyExistsException.class)
+  public ResponseEntity<Map<String, Object>> handleDocumentAlreadyExistsException(IllegalArgumentException ex) {
+    return buildErrorResponse(
+        HttpStatus.CONFLICT,
+        "Conflict",
         ex.getMessage()
     );
   }

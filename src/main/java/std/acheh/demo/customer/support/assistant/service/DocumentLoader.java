@@ -5,9 +5,9 @@ import org.slf4j.LoggerFactory;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.core.io.Resource;
-import org.springframework.core.io.ResourceLoader;
 import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
 import org.springframework.stereotype.Component;
+import std.acheh.demo.customer.support.assistant.exception.DocumentAlreadyExistsException;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -56,8 +56,9 @@ public class DocumentLoader implements ApplicationRunner {
       final var contentType = determineContentType(fileName);
 
       logger.info("Loading document: {}", fileName);
-      documentService.addDocument(inputStream, fileName, contentType, size);
-      logger.info("Successfully loaded: {}", fileName);
+      logger.info("Successfully loaded: {} with {} chunks", fileName, documentService.addDocument(inputStream, fileName, contentType, size).size());
+    } catch (DocumentAlreadyExistsException e) {
+      logger.warn("Document already exists, skipping: {}", resource.getFilename());
     } catch (IOException e) {
       logger.error("Failed to load document: {}", resource.getFilename(), e);
     }
