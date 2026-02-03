@@ -18,11 +18,17 @@ spring:
           include: true
       embedding:
         model: nomic-embed-text
+      chat:
+        model: mistral
     vectorstore:
       pgvector:
         dimensions: 768
         initialize-schema: true
         index-type: hnsw
+  docker:
+    compose:
+      enabled: true
+      file: docker-compose.yml
 
 springdoc:
   api-docs:
