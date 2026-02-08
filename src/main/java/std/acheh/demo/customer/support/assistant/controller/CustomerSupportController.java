@@ -19,7 +19,7 @@ public class CustomerSupportController {
     this.customerSupportService = customerSupportService;
   }
 
-  @PostMapping
+  @PostMapping("/details")
   public ResponseEntity<CustomerSupportResponseDto> assist(@RequestBody CustomerSupportRequestDto request) {
     return ResponseEntity.ok(customerSupportService.search(request));
   }
